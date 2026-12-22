@@ -1,5 +1,6 @@
 package com.demo.showbooker.entity;
 
+import com.demo.showbooker.enums.Certificate;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.*;
