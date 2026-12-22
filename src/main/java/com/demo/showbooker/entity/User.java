@@ -33,7 +33,7 @@ public class User {
     private String phone;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 16)
+    @Column(nullable = false)
     @Builder.Default
     private UserRole role = UserRole.USER;
 

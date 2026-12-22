@@ -57,10 +57,9 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             return;
         }
 
-        String userId = claims.getSubject();                 // "sub" holds the user id
         String email = claims.get("email", String.class);
         String role = claims.get("role", String.class);      // put in the token at login, from the DB
-        if (userId == null || email == null || role == null) {
+        if (claims.getSubject() == null || email == null || role == null) {   // "sub" = user id, must be present
             sendUnauthorized(response, "Invalid token");
             return;
         }

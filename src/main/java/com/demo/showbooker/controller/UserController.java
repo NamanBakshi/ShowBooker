@@ -29,7 +29,7 @@ public class UserController {
                     u.getName(),
                     u.getEmail(),
                     u.getPhone(),
-                    u.getRole() == null ? null : u.getRole().name());
+                    u.getRole().name());
         }
     }
 
