@@ -3,9 +3,11 @@ package com.demo.showbooker.service;
 import com.demo.showbooker.dto.TheatreRequest;
 import com.demo.showbooker.entity.City;
 import com.demo.showbooker.entity.Theatre;
+import com.demo.showbooker.exception.NotFoundException;
 import com.demo.showbooker.repository.TheatreRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -16,6 +18,8 @@ public class TheatreService {
     private final TheatreRepository theatreRepository;
     private final CityService cityService;
 
+    // One transaction: all-or-nothing, and repeated city lookups hit the first-level cache
+    @Transactional
     public String addTheatres(List<TheatreRequest> request)
     {
 
@@ -43,7 +47,7 @@ public class TheatreService {
     public Theatre getTheatreById(Long id)
     {
         return theatreRepository.findById(id)
-                .orElseThrow(()->new RuntimeException("Theatre not found with id: "+id));
+                .orElseThrow(()->new NotFoundException("Theatre not found with id: " + id));
 
     }
 
