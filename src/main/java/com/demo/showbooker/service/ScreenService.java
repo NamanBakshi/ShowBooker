@@ -21,13 +21,13 @@ public class ScreenService {
     @Transactional
     public List<Screen> addScreens(List<ScreenRequest> screenRequests)
     {
-        List<Screen> screens = screenRequests.stream().map(screenRequest -> {
-            Screen screen = new Screen();
-            screen.setName(screenRequest.getName());
-            screen.setTotalSeats(screenRequest.getTotalSeats());
-            screen.setTheatre(theatreService.getTheatreById(screenRequest.getTheatreId()));
-            return screen;
-        }).toList();
+        List<Screen> screens = screenRequests.stream()
+                .map(screenRequest -> Screen.builder()
+                        .name(screenRequest.getName())
+                        .totalSeats(screenRequest.getTotalSeats())
+                        .theatre(theatreService.getTheatreById(screenRequest.getTheatreId()))
+                        .build())
+                .toList();
 
         return screenRepository.saveAll(screens);
     }
