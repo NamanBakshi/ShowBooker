@@ -36,7 +36,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/v1/users/register", "/api/v1/users/login").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/movies/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/movies/add").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.POST, "/api/v1/cities", "/api/v1/theatres", "/api/v1/screens").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/cities", "/api/v1/theatres", "/api/v1/screens",
+                                "/api/v1/shows").hasRole("ADMIN")
                         .requestMatchers("/api/v1/users/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
